@@ -1,0 +1,9 @@
+{
+  "anyOf": [
+    { "eq": ["user.username", "resource.author"] },
+    { "allOf": [
+      { "eq": ["user.role", "SUPER_USER"] },
+      { "eq": ["user.country", "resource.country"] }
+    ]}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "anyOf": [
+    { "allOf": [
+      { "eq": ["user.role", "SUPER_USER"] }
+    ]},
+    { "allOf": [
+      { "eq": ["user.role", "USER"] },
+      { "eq": ["user.country", "resource.country"] }
+    ]}
+  ]
+}
