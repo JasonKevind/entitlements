@@ -4,48 +4,40 @@ import com.entitlements.articles.entity.ArticleEntity;
 import com.entitlements.articles.security.AbacStrategy;
 import com.entitlements.articles.service.PolicyEngine;
 import com.entitlements.articles.repository.ArticleRepository;
-import com.entitlements.articles.exceptions.ForbiddenException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.jsonwebtoken.Claims;
-import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
-import lombok.RequiredArgsConstructor;
 import java.util.Map;
 
 @Component("DELETE")
-@RequiredArgsConstructor
-public class DeletePolicyStrategy implements AbacStrategy {
+public class DeletePolicyStrategy extends AbacStrategy {
 
-    private final ArticleRepository repo;
-    private final PolicyEngine engine;
-    private final ObjectMapper mapper;
-
-    public boolean authorize(Long id, Claims c) {
-        ArticleEntity a = repo.findById(id)
-                .orElseThrow(() -> new ForbiddenException("Article not found"));
-
-        Map<String, Object> ctx = Map.of(
-                "user.role", c.get("role"),
-                "user.country", c.get("country"),
-                "resource.country", a.getCountry(),
-                "owner.username", a.getAuthor().getUsername()
-        );
-
-        boolean allowed = engine.evaluate(load("policies/delete-policy.json"), ctx);
-        if (!allowed) {
-            throw new ForbiddenException("You cannot delete this article due to ABAC policy");
-        }
-        return allowed;
+    protected DeletePolicyStrategy(ArticleRepository repo, PolicyEngine engine, ObjectMapper mapper) {
+        super(repo, engine, mapper);
     }
 
-    private Map<String, Object> load(String path) {
-        try {
-            return mapper.readValue(
-                    new ClassPathResource(path).getInputStream(), Map.class
-            );
-        } catch (Exception e) {
-            throw new ForbiddenException("Failed to load policy: " + path);
-        }
+    @Override
+    protected String getPolicyPath() {
+        return "policies/delete-policy.json";
     }
+
+    @Override
+    protected Map<String, Object> buildContext(Claims claims, ArticleEntity article) {
+        // TODO Auto-generated method stub
+        return Map.of(
+    "user.username", claims.getSubject(),
+    "user.role", claims.get("role"),
+    "user.country", claims.get("country"),
+    "resource.author", article.getAuthor().getUsername(),
+    "resource.country", article.getCountry()
+);
+
+    }
+
+    @Override
+    protected String getFailureMessage() {
+        return "You cannot delete this article due to ABAC policy";
+    }
+
 }
 

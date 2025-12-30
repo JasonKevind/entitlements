@@ -1,9 +1,10 @@
 package com.entitlements.articles.controller;
 
-import com.entitlements.articles.service.AuthService;
 import com.entitlements.articles.DTO.LoginRequest;
 import com.entitlements.articles.DTO.AuthResponse;
 import com.entitlements.articles.DTO.SignupRequest;
+import com.entitlements.articles.service.AuthService;
+
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.beans.factory.annotation.Autowired;

@@ -3,6 +3,7 @@ package com.entitlements.articles.service;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class PolicyEngine {
@@ -13,6 +14,13 @@ public class PolicyEngine {
     public boolean evaluate(Map<String, Object> policy, Map<String, Object> context) {
         return evaluateNode(policy, context);
     }
+//     Map.of(
+//     "user.username", claims.getSubject(),
+//     "user.role", claims.get("role"),
+//     "user.country", claims.get("country"),
+//     "resource.author", article.getAuthor().getUsername(),
+//     "resource.country", article.getCountry()
+// );
 
     /**
      * Recursive evaluator
@@ -40,8 +48,10 @@ public class PolicyEngine {
 
             if (mapNode.containsKey("eq")) {
                 List<String> args = (List<String>) mapNode.get("eq");
-                return resolve(args.get(0), ctx)
-                        .equals(resolve(args.get(1), ctx));
+                return Objects.equals(
+                    resolve(args.get(0), ctx),
+                    resolve(args.get(1), ctx)
+                );
             }
 
             if (mapNode.containsKey("neq")) {
