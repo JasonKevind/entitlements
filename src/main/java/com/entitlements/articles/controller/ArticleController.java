@@ -29,7 +29,7 @@ public class ArticleController {
     }
 
     // ---------------- Delete article ----------------
-    @PreAuthorize("@abac.canDelete(#id)")
+    //@PreAuthorize("@abac.canDelete(#id)")
     @DeleteMapping("/{id}")
     public void deleteArticle(@PathVariable Long id) {
         articleService.deleteArticle(id);

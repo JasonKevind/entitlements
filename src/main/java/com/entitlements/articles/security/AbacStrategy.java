@@ -34,12 +34,8 @@ public abstract class AbacStrategy {
 
         Map<String, Object> context = buildContext(claims, article);
         final String policyPath = getPolicyPath();
-        boolean allowed = engine.evaluate(loadPolicy(policyPath), context);
+        return engine.evaluate(loadPolicy(policyPath), context);
         
-        if (!allowed) {
-            throw new ForbiddenException(getFailureMessage());
-        }
-        return true;
     }
 
     /** HOOK METHODS */

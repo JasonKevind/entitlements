@@ -55,7 +55,8 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/auth/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/articles/**").permitAll()
-                .requestMatchers(HttpMethod.POST, "/articles/**").hasAnyRole("USER", "SUPER_USER")                
+                .requestMatchers(HttpMethod.POST, "/articles/**").hasAnyRole("USER", "SUPER_USER")  
+                .requestMatchers("/comments").hasAnyRole("USER", "SUPER_USER")              
                 .anyRequest().authenticated()
             )
             .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);

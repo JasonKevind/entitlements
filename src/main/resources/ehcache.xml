@@ -1,0 +1,19 @@
+<config
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.ehcache.org/v3">
+
+    <cache alias="userCache">
+        <heap unit="entries">1000</heap>
+        <expiry>
+            <ttl unit="minutes">720</ttl>
+        </expiry>
+    </cache>
+
+    <cache alias="userCacheDelete">
+        <heap unit="entries">1000</heap>
+        <expiry>
+            <ttl unit="minutes">1440</ttl>
+        </expiry>
+    </cache>
+
+</config>
